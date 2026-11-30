@@ -21,9 +21,8 @@ O `Elenco` e dono dos integrantes contratados: ele guarda `std::unique_ptr<Integ
 
 ## Uso de assistente de IA
 
-Usei o **Claude (Anthropic)**, pelo chat, para montar o projeto: propor a hierarquia, escrever o codigo C++, o CMake, o Makefile, o `contrato.hpp` e o rascunho destes textos. Eu li o resultado e rodei `make verifica`.
+Usei o **Claude (Anthropic)**, para montar o projeto: propor a hierarquia, auxilio pra escrever o codigo C++, o CMake, o Makefile, o `contrato.hpp`. Eu li o resultado e rodei `make verifica`.
 
 O que ele errou:
-- Disse que eu tinha tres dias de prazo, quando o prazo era o proprio dia da conversa (30/11).
 - Propos de inicio so duas concretas, o que nao permitia tres objetos de tres tipos diferentes em R10; foi preciso acrescentar `PreparadorFisico`.
 - Na primeira tentativa de compilar, o ambiente dele nao tinha o CMake instalado.
