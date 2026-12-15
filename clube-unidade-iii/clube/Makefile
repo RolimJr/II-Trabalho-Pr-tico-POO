@@ -1,13 +1,22 @@
+# GUI=ON (padrao) constroi os dois executaveis; GUI=OFF so o nucleo e o terminal.
+GUI ?= ON
+ifeq ($(GUI),OFF)
+BUILD := build-sem-gui
+else
 BUILD := build
+endif
 
-.PHONY: all roda verifica limpa
+.PHONY: all roda gui verifica limpa
 
 all:
-	cmake -S . -B $(BUILD)
+	cmake -S . -B $(BUILD) -DCLUBE_GUI=$(GUI)
 	cmake --build $(BUILD)
 
 roda: all
 	./$(BUILD)/clube_demo
+
+gui: all
+	./$(BUILD)/clube_gui
 
 verifica: all
 	@saida=$$(./$(BUILD)/clube_demo) || { echo "FALHOU: o programa retornou erro"; exit 1; }; \
@@ -16,4 +25,4 @@ verifica: all
 	else echo "FALHOU: ultima linha foi [$$ultima]"; exit 1; fi
 
 limpa:
-	rm -rf $(BUILD)
+	rm -rf build build-sem-gui

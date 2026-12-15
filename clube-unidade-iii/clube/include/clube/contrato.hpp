@@ -11,6 +11,7 @@
 #include "clube/integrante.hpp"
 #include "clube/jogador.hpp"
 #include "clube/preparador_fisico.hpp"
+#include "clube/relatavel.hpp"
 #include "clube/tecnico.hpp"
 
 // R5: base abstrata, destrutor virtual, nao copiavel
@@ -49,3 +50,13 @@ static_assert(std::is_base_of_v<std::vector<std::unique_ptr<Integrante>>, Elenco
               "Elenco deve derivar do vector (feito com vector)");
 static_assert(!std::is_convertible_v<Elenco*, std::vector<std::unique_ptr<Integrante>>*>,
               "Elenco nao pode converter para vector (nao e um vector: heranca privada)");
+
+// Unidade III: a heranca privada do vector mora em Colecao<T>; o Elenco
+// deriva publicamente da colecao e continua sem converter para o vector.
+static_assert(std::is_convertible_v<Elenco*, Colecao<Integrante>*>,
+              "Elenco deve derivar publicamente de Colecao<Integrante>");
+
+// Unidade III: Relatavel e contrato puro, sem dado, que cada front-end cumpre.
+static_assert(std::is_abstract_v<Relatavel> && std::has_virtual_destructor_v<Relatavel>
+                  && sizeof(Relatavel) == sizeof(void*),
+              "Relatavel deve ser interface pura: so funcao virtual e destrutor virtual");
